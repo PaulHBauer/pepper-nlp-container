@@ -1,0 +1,26 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Mounted data — ignore contents but keep the placeholder folders
+app/data_mounted/**
+!app/data_mounted/
+!app/data_mounted/**/
+!app/data_mounted/**/.gitkeep

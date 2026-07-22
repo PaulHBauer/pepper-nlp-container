@@ -1,0 +1,21 @@
+div#fileList {
+    margin-top: 32px;
+}
+
+div.fileListItem {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    border-top: 1px solid hsl(0, 0%, 90%);
+}
+
+div.fileListItem:not(:last-child) {
+}
+
+div.fileListItem span {
+    margin-right: auto;
+}
+
+button.danger {
+    background: hsl(0, 100%, 42%);
+}

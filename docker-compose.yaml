@@ -1,0 +1,49 @@
+version: '3.6'
+
+services:
+  api:
+    container_name: LanguageProcessingContainerBauer
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 5000:5000
+    networks:
+      - pepper_network  
+    # command: nvidia-smi
+    volumes:
+      - /media/machinelearning/data/models/Pepper:/models:cached
+      - /data/share/pepper-data:/home/dummyuser/app/data_mounted:cached
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    env_file:
+      - .env
+
+    tty: true # enable colorized logs
+    restart: always
+  db:
+    image: mysql:latest
+    cap_add:
+      - SYS_NICE  # CAP_SYS_NICE
+    container_name: mysql
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - pepper_network
+    env_file:
+      - .env  
+    environment:
+      TZ: "Europe/Berlin"
+networks:
+  pepper_network:
+    driver: bridge
+
+volumes:
+  db-data:

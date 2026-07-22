@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<!--
+    PepperDocs - HTML Template for Web Application
+    This HTML file acts as the primary template for the PepperDocs web application.
+    It incorporates features such as a login modal, navigation tabs for switching between
+    the document manager and chat sections, and a custom-designed loading spinner.
+-->
+
+<!--suppress ALL -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Linking CSS stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', path='/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/manager.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/chat.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PepperDocs</title>
+</head>
+
+<body>
+<div class="wrapper">
+
+    <h1>PepperDocs</h1>
+
+    <div class="tabs">
+        <div id="managerTab" class="tab activeTab" onclick="setManager()">Document Management</div>
+        <div id="chatTab" class="tab" onclick="setChat()">Chat</div>
+    </div>
+
+    <div id="managerContent" class="tabContent activeTabContent">
+
+        <div class="login">
+        </div>
+
+        <div class="main">
+
+            <form action="javascript:void(0)" onsubmit="uploadFile(event)">
+                <label>
+                    <input type="text" name="name" placeholder="Filename">
+                </label>
+                <input type="file" name="file">
+                <input type="submit" value="Upload">
+            </form>
+
+            <div id="fileList"></div>
+        </div>
+    </div>
+
+
+    <div id="chatContent" class="tabContent">
+
+        <div id="messageContainer"></div>
+
+        <form action="javascript:void(0)" onsubmit="sendQuery(event)" class="oneLineForm">
+            <input type="text" name="query" placeholder="Ask me a question">
+            <input type="submit" value="GO">
+        </form>
+    </div>
+
+</div>
+
+<div id="loginModal" class="modal modalHide">
+
+    <div class="wrapper">
+        <h2>Login</h2>
+
+        <form action="javascript:void(0)" onsubmit="login(event)">
+            <label>
+                <input type="text" name="username" placeholder="Username" class="form-control">
+            </label>
+            <label>
+                <input type="password" name="password" placeholder="Password" class="form-control">
+            </label>
+
+            <input type="submit" value="Login" class="btn btn-primary">
+        </form>
+    </div>
+</div>
+
+
+<div id="loadSpinner" class="modal spinnerModal modalHide">
+    <div class="spinner"></div>
+</div>
+
+<div id="messageModal" class="modal modalHide"></div>
+
+<!-- JavaScript script includes -->
+<script src="{{ url_for('static', path='/main.js') }}"></script>
+<script src="{{ url_for('static', path='/login.js') }}"></script>
+<script src="{{ url_for('static', path='/manager.js') }}"></script>
+<script src="{{ url_for('static', path='/chat.js') }}"></script>
+
+</body>
+</html>
